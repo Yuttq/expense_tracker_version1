@@ -7,7 +7,7 @@ if (!isLoggedIn()) {
     header('Location: ../login.php');
     exit;
 }
-
+ <a href="export_csv.php?month=<?php echo $month; ?>&year=<?php echo $year; ?>" class="btn btn-primary"><i class="fas fa-download me-2"></i>Export CSV</a>
 // Default to current month and year
 $month = isset($_GET['month']) ? (int)$_GET['month'] : date('m');
 $year = isset($_GET['year']) ? (int)$_GET['year'] : date('Y');
@@ -172,6 +172,7 @@ require '../includes/header.php';
 </div>
 
 <script>
+    
     // Chart.js configuration
     const ctx = document.getElementById('categoryChart').getContext('2d');
     const categoryChart = new Chart(ctx, {
